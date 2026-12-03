@@ -1,0 +1,4 @@
+$ apksigner verify --print-certs curator-1.0.0-arm64.apk
+Signer #1 certificate DN: CN=yergali07, OU=Mobile Development, O=KBTU, L=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: 686f445c92d9cb0f5767d3c0187d82fb11f19e9f785f8925f4572b949e5bd296
+Signer #1 certificate SHA-1 digest: c16508d039843efd08f0155e98af8beaf216afe5
