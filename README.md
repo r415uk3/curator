@@ -36,6 +36,16 @@ Release APK (arm64): [Releases](https://github.com/r415uk3/curator/releases).
 
 The search text and the type chip both go to the API as query parameters; nothing is filtered on the phone.
 
+### Both APIs in Postman
+
+| Request | Answer |
+|---|---|
+| `GET /api/artworks/?q=thinker&type=Sculpture&has_image=1&limit=5` on the museum API | [200, three sculptures](docs/postman_artworks_get.png) |
+| `POST /api/v1/placements` with a JSON body | [201, the placement with the id the server gave](docs/postman_placements_post.png) |
+| `GET /api/v1/placements` | [200, the list with that placement](docs/postman_placements_get.png) |
+
+<img src="docs/postman_placements_post.png" width="720" alt="Postman: POST to placements answers 201 Created with the saved placement">
+
 ## Quality
 
 ```
