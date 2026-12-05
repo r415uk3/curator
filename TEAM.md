@@ -18,7 +18,7 @@ Lab 2 is done solo, with the instructor's permission. There is one owner for eve
 | Resource | Where it comes from | Base URL |
 |---|---|---|
 | Artworks (catalogue, read-only) | Cleveland Museum of Art Open Access API, public, no key | `https://openaccess-api.clevelandart.org/api/artworks` |
-| Placements (collection, CRUD) | MockAPI.io, a hosted mock service | TODO: `https://<project>.mockapi.io/api/v1/placements` |
+| Placements (collection, CRUD) | MockAPI.io, a hosted mock service | `https://6b13d1c5fcefbeb981f40dac.mockapi.io/api/v1/placements` |
 
 The hosts come from `--dart-define` (`ART_HOST`, `EXHIBIT_HOST`, `EXHIBIT_PATH`), see `env/prod.json`.
 

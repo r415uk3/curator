@@ -1,1 +1,1 @@
-{ "ART_HOST": "openaccess-api.clevelandart.org", "EXHIBIT_HOST": "exhibit.invalid", "EXHIBIT_PATH": "/api/v1/placements", "ENV": "prod" }
+{ "ART_HOST": "openaccess-api.clevelandart.org", "EXHIBIT_HOST": "6b13d1c5fcefbeb981f40dac.mockapi.io", "EXHIBIT_PATH": "/api/v1/placements", "ENV": "prod" }

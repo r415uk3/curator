@@ -2,9 +2,9 @@
 
 A Flutter app that searches the open collection of the Cleveland Museum of Art and lets you build an exhibition from it: each work gets a room, a place on the wall, a wall label and an install day. It is for anyone who has walked through a museum thinking "I would have hung this next to that".
 
-| <img src="docs/exhibition.png" width="260" alt="My exhibition: works in the order of the walk, with their status"> | <img src="docs/form.png" width="260" alt="The form: title, artist, room, place, install day, wall label"> |
-|---|---|
-| My exhibition, in the order a visitor walks it | Adding a work from the museum's collection |
+| <img src="docs/collection.png" width="240" alt="The museum's collection: a search for thinker filtered to sculpture"> | <img src="docs/exhibition.png" width="240" alt="My exhibition: works in the order of the walk, with their status"> | <img src="docs/form.png" width="240" alt="The form: title, artist, room, place, install day, wall label"> |
+|---|---|---|
+| The museum's collection: search and type go to the API | My exhibition, in the order a visitor walks it | Adding a work from the collection |
 
 ## Run it
 
@@ -31,7 +31,7 @@ Release APK (arm64): see **Releases**.
 | | Catalogue | Collection |
 |---|---|---|
 | What | artworks | placements: title, artist, room, place, install day, wall label, hung, artwork id, picture |
-| Where | Cleveland Museum of Art Open Access API, public and read-only | MockAPI.io (see `TEAM.md`) |
+| Where | `openaccess-api.clevelandart.org`, the Cleveland Museum of Art Open Access API, public and read-only | `6b13d1c5fcefbeb981f40dac.mockapi.io`, a MockAPI.io project |
 | Calls | `GET /api/artworks/?q=&type=`, `GET /api/artworks/{id}` | GET, POST, PUT, DELETE on `/placements` |
 
 The search text and the type chip both go to the API as query parameters; nothing is filtered on the phone.
