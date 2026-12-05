@@ -81,6 +81,31 @@ void main() {
     expect(model.isTaken(Room.gallery, 2, exceptId: '1'), false);
   });
 
+  test('the first free place skips the taken ones', () async {
+    final first = thinker.copyWith(id: '3', position: 1);
+    final model = ExhibitionModel(
+      FakePlacementRepository(seed: [thinker, first]),
+    );
+    await model.load();
+
+    expect(model.firstFreePlace(Room.gallery), 3);
+    expect(model.firstFreePlace(Room.annex), 1);
+  });
+
+  test('a full room has no free place', () async {
+    final model = ExhibitionModel(
+      FakePlacementRepository(
+        seed: [
+          for (var place = 1; place <= 20; place++)
+            thinker.copyWith(id: '$place', position: place),
+        ],
+      ),
+    );
+    await model.load();
+
+    expect(model.firstFreePlace(Room.gallery), null);
+  });
+
   test('add keeps the placement the server answered with', () async {
     final model = ExhibitionModel(FakePlacementRepository(seed: [thinker]));
     await model.load();

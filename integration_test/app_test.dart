@@ -46,7 +46,15 @@ void main() {
     await tester.tap(find.text('Add to my exhibition'));
     await look(tester);
 
-    // place 1 of the entrance hall is already taken in the fake data
+    // place 1 of the entrance hall is taken in the fake data,
+    // so the form offers place 2
+    final place = find.widgetWithText(TextFormField, 'Place in the room');
+    expect(
+      find.descendant(of: place, matching: find.text('2')),
+      findsOneWidget,
+    );
+
+    await tester.enterText(place, '1');
     await tapSave(tester);
     await look(tester);
     expect(
@@ -54,11 +62,20 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.enterText(find.widgetWithText(TextFormField, '1'), '2');
+    // tap the field first, as a person would after closing the keyboard
+    await tester.tap(place);
     await tester.pumpAndSettle();
+    await tester.enterText(place, '2');
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: place, matching: find.text('2')),
+      findsOneWidget,
+    );
     await tapSave(tester);
-    await look(tester);
+    // the message stays for four seconds, so it is checked before looking
+    await tester.pumpAndSettle();
     expect(find.textContaining('goes to the'), findsOneWidget);
+    await look(tester);
 
     await tester.pageBack();
     await tester.pumpAndSettle();

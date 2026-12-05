@@ -45,10 +45,11 @@ class _PlacementFormScreenState extends State<PlacementFormScreen> {
     final artwork = widget.artwork;
     _title.text = placement?.title ?? artwork?.title ?? '';
     _artist.text = placement?.artist ?? artwork?.artist ?? '';
-    _position.text = '${placement?.position ?? 1}';
     _label.text = placement?.label ?? '';
     _installOn = placement?.installOn ?? _installOn;
     _room = placement?.room ?? _room;
+    // a new work is offered the first free place of its room
+    _position.text = '${placement?.position ?? _freePlace(_room)}';
     _dayText.text = formatDay(_installOn);
   }
 
@@ -60,6 +61,18 @@ class _PlacementFormScreenState extends State<PlacementFormScreen> {
     _dayText.dispose();
     _label.dispose();
     super.dispose();
+  }
+
+  int _freePlace(Room room) {
+    return context.read<ExhibitionModel>().firstFreePlace(room) ?? 1;
+  }
+
+  void _onRoomChanged(Room room) {
+    setState(() {
+      _room = room;
+      // editing keeps its own place; a new work moves to a free one
+      if (widget.placement == null) _position.text = '${_freePlace(room)}';
+    });
   }
 
   void _markDirty() {
@@ -185,10 +198,7 @@ class _PlacementFormScreenState extends State<PlacementFormScreen> {
                 textInputAction: TextInputAction.next,
                 onTapOutside: _unfocus,
               ),
-              RoomDropdown(
-                value: _room,
-                onChanged: (r) => setState(() => _room = r),
-              ),
+              RoomDropdown(value: _room, onChanged: _onRoomChanged),
               TextFormField(
                 controller: _position,
                 decoration: const InputDecoration(
