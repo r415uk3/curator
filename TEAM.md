@@ -31,9 +31,12 @@ The hosts come from `--dart-define` (`ART_HOST`, `EXHIBIT_HOST`, `EXHIBIT_PATH`)
 ## Contributions
 
 ```
-$ git shortlog -sn
-TODO: paste on the day of the defence
+$ git shortlog -sn        (5 December 2026)
+    21	yergali07
+     1	Yergali Ussibaliyev
 ```
+
+Both lines are the same person: `yergali07` is the name in the local git config, `Yergali Ussibaliyev` is the merge commit GitHub made for pull request #1.
 
 ## Decisions
 
