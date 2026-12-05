@@ -4,6 +4,7 @@ import '../../core/api/api_exception.dart';
 import 'placement.dart';
 import 'room.dart';
 import 'placement_repository.dart';
+import 'placement_validators.dart';
 
 class ExhibitionModel extends ChangeNotifier {
   ExhibitionModel(this._repo);
@@ -39,6 +40,14 @@ class ExhibitionModel extends ChangeNotifier {
       if (p.room == room && p.position == position) return true;
     }
     return false;
+  }
+
+  // the lowest place of a room that no work has yet; null when it is full
+  int? firstFreePlace(Room room) {
+    for (var place = 1; place <= maxPosition; place++) {
+      if (!isTaken(room, place)) return place;
+    }
+    return null;
   }
 
   Future<void> load() async {
