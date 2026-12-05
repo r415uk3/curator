@@ -24,7 +24,7 @@ The hosts come from `--dart-define` (`ART_HOST`, `EXHIBIT_HOST`, `EXHIBIT_PATH`)
 
 ## Workflow
 
-- Work happens on `feature/<name>` branches and is merged into `main` through a pull request.
+- The first version (v1.0.0) was built on `main`. Since then a change goes on a `feature/<name>` branch and is merged into `main` through a pull request (see #1); a one-line documentation fix may go straight to `main`.
 - With no second person, the review is the checks, run before every merge: `flutter analyze`, `dart format .`, `flutter test`, `tool/check_layers.sh`.
 - Commit messages name the change.
 

@@ -70,7 +70,7 @@ $ ./tool/check_layers.sh
 - [x] 11. Display name is "Curator": `android:label`, `CFBundleDisplayName`
 - [x] 12. INTERNET is in the main manifest: `aapt2 dump badging` shows `android.permission.INTERNET`
 - [x] 13. Built with `--obfuscate --split-debug-info`, symbols archived with the APK: `releases/<version>/`
-- [ ] 14. Installed from the file on a real phone over mobile data, and published as a GitHub Release
+- [x] 14. Installed from the file on a real phone over mobile data, and published as a GitHub Release: `curator-1.0.1-arm64.apk` from the [v1.0.1 Release](https://github.com/r415uk3/curator/releases/tag/v1.0.1)
 
 ## Decisions
 
