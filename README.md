@@ -16,7 +16,7 @@ flutter run --dart-define-from-file=env/prod.json
 
 With the fakes, sign in with any email and any password of eight characters. The password `password` is refused on purpose, to show the error from the server.
 
-Release APK (arm64): see **Releases**.
+Release APK (arm64): [Releases](https://github.com/r415uk3/curator/releases).
 
 ## Architecture (five lines)
 
@@ -24,7 +24,7 @@ Release APK (arm64): see **Releases**.
 - `lib/core/api/`: `ApiClient` (`Uri.https`, one 10 s timeout, status checks) and the sealed `ApiException` with six subclasses.
 - `lib/core/storage/` and `lib/core/widgets/`: the secure store for the token; the loading, error, empty and offline views both lists share.
 - `lib/main.dart` is the composition root: the only file that names an `Http…` class, and `USE_FAKES=true` swaps both repositories.
-- `flutter test`: 52 tests, offline, in about three seconds: models, both repositories against a `MockClient`, every ChangeNotifier, one widget test per list.
+- `flutter test`: 55 tests, offline, in about three seconds: models, both repositories against a `MockClient`, every ChangeNotifier, one widget test per list and one for the form.
 
 ## The two APIs
 
@@ -44,22 +44,22 @@ Analyzing curator...
 No issues found!
 
 $ dart format .
-Formatted 71 files (0 changed)
+Formatted 72 files (0 changed)
 
 $ flutter test
-00:02 +52: All tests passed!
+00:03 +55: All tests passed!
 
 $ ./tool/check_layers.sh
 (no output)
 ```
 
-`flutter test integration_test --dart-define=USE_FAKES=true` runs the whole app once on a device: sign in, open an artwork, try a taken place, add it at a free one, see it in the exhibition.
+`flutter test integration_test --dart-define=USE_FAKES=true` runs the whole app once on a device: sign in, open an artwork, see the offered free place, try a taken one, add it at a free one, see it in the exhibition.
 
 ## Pre-release checklist
 
 - [x] 1. `applicationId` is mine, not `com.example`: `kz.yergali.curator` (`android/app/build.gradle.kts`)
 - [x] 2. `minSdk` / `targetSdk` / `versionCode` / `versionName` come from `flutter.*` (`build.gradle.kts`)
-- [ ] 3. Version bumped, build number went up: `1.0.0+1` now; `1.0.1+2` comes with the second release
+- [x] 3. Version bumped, build number went up: `1.0.0+1` → `1.0.1+2` (`pubspec.yaml`, `CHANGELOG.md`)
 - [x] 4. Keys are ignored and were never committed: `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing
 - [x] 5. Release is signed with my upload key, not the debug key: `docs/signing.txt`
 - [x] 6. The keystore is backed up somewhere that is not this laptop: Google Drive
@@ -79,7 +79,7 @@ $ ./tool/check_layers.sh
 3. Each repository is an interface with an `Http…` and a `Fake…` class, and the screens were built against the fakes first. (Yergali Ussibaliyev)
 4. Errors are one sealed class; the shared `ErrorView` switches on it without a `default`, so a new subclass does not compile until it has a message. (Yergali Ussibaliyev)
 5. A placement leaves the list only after the server confirmed the delete; a failed delete shows a message and keeps it. (Yergali Ussibaliyev)
-6. "One work per place in a room" is a method on `ExhibitionModel` with a test; the form asks the model, it does not decide. (Yergali Ussibaliyev)
+6. "One work per place in a room" is a method on `ExhibitionModel` with a test; the form asks the model, it does not decide, and the place it offers comes from `firstFreePlace` on the same model. (Yergali Ussibaliyev)
 7. `ExhibitionModel.sorted` returns a new list by room and place; the server order in `items` is never changed in place. (Yergali Ussibaliyev)
 8. A late answer to an old search is dropped by a request number in `ArtworksModel`; the detail screen checks `mounted` after its request. (Yergali Ussibaliyev)
 9. The collection cache is one file in the documents folder; the offline banner shows only when the list came from it. (Yergali Ussibaliyev)
